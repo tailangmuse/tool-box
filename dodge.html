@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>ワンボタン回避ゲーム「よけろ！」</title><style>body{font-family:sans-serif;text-align:center;background:#14181f;color:#e8ecf2;margin:0;padding:16px}canvas{background:#1d2a3a;border-radius:10px;max-width:100%;touch-action:none}button{padding:10px 22px;border:0;border-radius:8px;background:#2f6fed;color:#fff;font-size:16px}</style></head>
+<body><h2>よけろ！（ワンボタン回避）</h2><p>タップ／クリック／スペースキーでジャンプ。障害物をよけて距離をのばそう。2回連続ジャンプもできます。</p>
+<canvas id="cv" width="640" height="300"></canvas><p id="msg">スコア: 0</p><button onclick="reset()">スタート / リスタート</button>
+<script>const cv=document.getElementById('cv'),cx=cv.getContext('2d');const GY=260;let px=80,py=GY,vy=0,jumps=0,obs=[],score=0,speed=5,alive=false,frame=0;
+function reset(){py=GY;vy=0;jumps=0;obs=[];score=0;speed=5;alive=true;frame=0;document.getElementById('msg').textContent='スコア: 0'}
+function jump(){if(!alive){reset();return}if(jumps<2){vy=-12.5;jumps++}}
+cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();jump()}});
+function spawn(){const h=24+Math.random()*36,w=20+Math.random()*16;obs.push({x:660,w:w,h:h})}
+function step(){cx.clearRect(0,0,640,300);cx.fillStyle='#31435c';cx.fillRect(0,GY+16,640,3);
+cx.fillStyle='#ffd34d';cx.beginPath();cx.arc(px,py,14,0,7);cx.fill();cx.fillStyle='#14181f';cx.beginPath();cx.arc(px+5,py-3,3,0,7);cx.fill();
+cx.fillStyle='#e5534b';for(const o of obs){cx.fillRect(o.x,GY+16-o.h,o.w,o.h)}
+if(alive){frame++;if(frame%Math.max(38,78-Math.floor(score/150))===0)spawn();
+vy+=0.65;py+=vy;if(py>=GY){py=GY;vy=0;jumps=0}
+for(const o of obs)o.x-=speed;obs=obs.filter(o=>o.x+o.w>0);
+score+=1;if(score%500===0)speed+=0.6;
+for(const o of obs){if(px+11>o.x&&px-11<o.x+o.w&&py+13>GY+16-o.h){alive=false;document.getElementById('msg').textContent='ゲームオーバー！ スコア: '+score+'（タップで再スタート）'}}
+if(alive)document.getElementById('msg').textContent='スコア: '+score}}
+function loop(){step();requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+reset();alive=false;document.getElementById('msg').textContent='タップ or ボタンでスタート';
+</script></body></html>
