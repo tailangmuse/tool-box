@@ -1,4 +1,12 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>ワンボタン回避ゲーム「よけろ！」</title><style>body{font-family:sans-serif;text-align:center;background:#14181f;color:#e8ecf2;margin:0;padding:16px}canvas{background:#1d2a3a;border-radius:10px;max-width:100%;touch-action:none}button{padding:10px 22px;border:0;border-radius:8px;background:#2f6fed;color:#fff;font-size:16px}</style></head>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>ワンボタン回避ゲーム「よけろ！」</title><style>body{font-family:sans-serif;text-align:center;background:#14181f;color:#e8ecf2;margin:0;padding:16px}canvas{background:#1d2a3a;border-radius:10px;max-width:100%;touch-action:none}button{padding:10px 22px;border:0;border-radius:8px;background:#2f6fed;color:#fff;font-size:16px}</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NG85H9EVKX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NG85H9EVKX');
+</script>
+</head>
 <body><h2>よけろ！（ワンボタン回避）</h2><p>タップ／クリック／スペースキーでジャンプ。障害物をよけて距離をのばそう。2回連続ジャンプもできます。</p>
 <canvas id="cv" width="640" height="300"></canvas><p id="msg">スコア: 0</p><button onclick="reset()">スタート / リスタート</button>
 <script>const cv=document.getElementById('cv'),cx=cv.getContext('2d');const GY=260;let px=80,py=GY,vy=0,jumps=0,obs=[],score=0,speed=5,alive=false,frame=0;

@@ -1,3 +1,11 @@
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>反射神経ゲーム</title><style>body{font-family:sans-serif;text-align:center;background:#14181f;color:#e8ecf2;margin:0;padding:24px}#box{height:300px;border-radius:12px;background:#8c2f2f;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;user-select:none;margin-top:16px}</style></head>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>反射神経ゲーム</title><style>body{font-family:sans-serif;text-align:center;background:#14181f;color:#e8ecf2;margin:0;padding:24px}#box{height:300px;border-radius:12px;background:#8c2f2f;display:flex;align-items:center;justify-content:center;font-size:22px;cursor:pointer;user-select:none;margin-top:16px}</style><!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NG85H9EVKX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-NG85H9EVKX');
+</script>
+</head>
 <body><h2>反射神経ゲーム</h2><p>赤→緑に変わったらすぐタップ！</p><div id="box">タップして開始</div><p id="res"></p>
 <script>let st=0,t0=0,timer=null,best=null;const box=document.getElementById('box'),res=document.getElementById('res');box.onclick=()=>{if(st===0){st=1;box.style.background='#8c2f2f';box.textContent='緑になるまで待つ…';res.textContent='';timer=setTimeout(()=>{st=2;box.style.background='#2f8c4d';box.textContent='タップ！';t0=performance.now()},800+Math.random()*2500)}else if(st===1){clearTimeout(timer);st=0;box.style.background='#8c2f2f';box.textContent='早すぎ！タップして再挑戦'}else{const ms=Math.round(performance.now()-t0);best=best?Math.min(best,ms):ms;res.textContent='反応時間: '+ms+' ms（ベスト: '+best+' ms）';st=0;box.style.background='#2f5f8c';box.textContent='タップして再挑戦'}};</script><div style="background:#1d232e;border-radius:10px;padding:12px 16px;margin:16px 0"><a href="premium.html" style="color:#7db4ff">有料版のご案内</a> ― Ankiデッキ211カード、書類ひな形セット、MIDIパックなど販売中の商品一覧はこちら。</div></body></html>
